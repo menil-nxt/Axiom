@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+api_key.txt
+*.db
+.env
+.DS_Store

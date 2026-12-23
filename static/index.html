@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiom · Intelligent Personal OS</title>
+  <link rel="icon" type="image/jpeg" href="/static/axiom-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Living Aurora Mesh Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup" onclick="navigate('overview')">
+          <div class="brand-orb brand-logo-wrap">
+            <img src="/static/axiom-logo.jpg" alt="Axiom Logo" class="brand-logo-img" />
+          </div>
+          <div>
+            <div class="brand-name">Axiom</div>
+            <div class="brand-sub">Personal OS · v2.0</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+      </div>
+
+      <button class="cmd-trigger" id="cmd-trigger" title="Open Command Palette (⌘K)">
+        <span class="cmd-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Quick command...</span>
+        </span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <nav class="nav-scroll">
+        <div class="nav-section-label">CORE WORKSPACE</div>
+        <div class="nav-group">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">◈</span>
+            <span class="nav-label">Overview</span>
+          </button>
+          <button class="nav-item" data-view="chat">
+            <span class="nav-icon">✦</span>
+            <span class="nav-label">Axiom Chat</span>
+            <span class="nav-pill" id="nav-chat-badge">AI</span>
+          </button>
+          <button class="nav-item" data-view="agenda">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Daily Agenda</span>
+          </button>
+          <button class="nav-item" data-view="tasks">
+            <span class="nav-icon">☑</span>
+            <span class="nav-label">Tasks & Projects</span>
+            <span class="nav-count" id="nav-tasks-count">0</span>
+          </button>
+          <button class="nav-item" data-view="reminders">
+            <span class="nav-icon">⏰</span>
+            <span class="nav-label">Reminders</span>
+            <span class="nav-count" id="nav-reminders-count">0</span>
+          </button>
+        </div>
+
+        <div class="nav-section-label">GROWTH & KNOWLEDGE</div>
+        <div class="nav-group">
+          <button class="nav-item" data-view="focus">
+            <span class="nav-icon">◎</span>
+            <span class="nav-label">Focus Studio</span>
+            <span class="nav-pill live-dot hidden" id="nav-focus-live">LIVE</span>
+          </button>
+          <button class="nav-item" data-view="habits">
+            <span class="nav-icon">🔥</span>
+            <span class="nav-label">Habit Streaks</span>
+          </button>
+          <button class="nav-item" data-view="goals">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">Goals & OKRs</span>
+          </button>
+          <button class="nav-item" data-view="notes">
+            <span class="nav-icon">🧠</span>
+            <span class="nav-label">Notes & Memory</span>
+          </button>
+          <button class="nav-item" data-view="vault">
+            <span class="nav-icon">🗂️</span>
+            <span class="nav-label">Doc & Vault</span>
+          </button>
+        </div>
+
+        <div class="nav-section-label">FINANCE & SYSTEM</div>
+        <div class="nav-group">
+          <button class="nav-item" data-view="expenses">
+            <span class="nav-icon">💳</span>
+            <span class="nav-label">Expenses</span>
+          </button>
+          <button class="nav-item" data-view="automations">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-label">Automations</span>
+          </button>
+          <button class="nav-item" data-view="analytics">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Analytics</span>
+          </button>
+        </div>
+
+        <div class="nav-section-label">AGENT CONSTELLATION</div>
+        <div class="agent-constellation" id="agent-constellation"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-chip" id="profile-btn" title="Edit your name">
+          <div class="avatar-ring" id="profile-avatar">A</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="profile-name-label">Guest User</div>
+            <div class="profile-role">Personal Workspace</div>
+          </div>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div>
+            <h2 class="topbar-title" id="topbar-title">Overview</h2>
+            <div class="topbar-sub" id="topbar-sub">Your intelligent command center</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="status-pill" id="live-clock">--:--</div>
+          <div class="score-pill" onclick="navigate('analytics')" title="Daily Productivity Score">
+            <span class="score-dot"></span>
+            <span>Score</span>
+            <strong id="topbar-score">0</strong>
+          </div>
+          <button class="icon-btn bell-btn" id="bell-btn" onclick="navigate('reminders')" title="Reminders">
+            <span>🔔</span>
+            <span class="bell-badge hidden" id="bell-badge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Due Reminders Live Alert Stack -->
+      <div class="due-banner-stack" id="due-banner-stack"></div>
+
+      <!-- Dynamic View Container -->
+      <main class="view-container" id="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop hidden" id="cmd-modal">
+    <div class="cmd-palette" role="dialog" aria-modal="true">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command, jump to a page, or ask Axiom..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop hidden" id="profile-modal">
+    <div class="glass-modal">
+      <h3>Personalize Axiom</h3>
+      <p class="muted">Set your name so Axiom can greet you personally.</p>
+      <form id="profile-form">
+        <input type="text" id="profile-input" class="input" placeholder="Enter your name (e.g. Priya)" maxlength="40" />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeProfileModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
